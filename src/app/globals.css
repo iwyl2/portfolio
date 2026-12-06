@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  --bg-canvas: #0C0C0E;
+  --bg-surface: #131316;
+  --bg-surface-hover: #19191D;
+  --border-subtle: #222228;
+  --border-strong: #34343D;
+  --text-primary: #EDEDEC;
+  --text-secondary: #94949B;
+  --text-muted: #5E5E66;
+  --accent-primary: #D49A6A;
+  --accent-subtle: rgba(212, 154, 106, 0.10);
+  --status-live: #6EE7B7;
+
+  scrollbar-color: #34343D #0C0C0E;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+  }
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent-subtle);
+  color: var(--accent-primary);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 1px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Scrollspy native + fallback */
+.rail-nav {
+  scroll-target-group: auto;
+}
+
+.rail-nav a {
+  color: var(--text-muted);
+  transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.rail-nav a:hover {
+  color: var(--text-primary);
+}
+
+.rail-nav a.target-current {
+  color: var(--text-primary);
+}
+
+.rail-nav a.target-current .nav-marker {
+  background-color: var(--accent-primary);
+  opacity: 1;
+}
+
+/* Native details/summary accordion with progressive enhancement */
+details.spec-details summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.spec-details summary::-webkit-details-marker {
+  display: none;
+}
+
+details.spec-details .chevron-icon {
+  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+details.spec-details[open] .chevron-icon {
+  transform: rotate(90deg);
+}
+
+details.spec-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.spec-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.spec-details::details-content {
+    transition: block-size 200ms ease-out, content-visibility 200ms ease-out, display 200ms ease-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,43 @@
+import type { Metadata, Viewport } from "next";
+import { Geist, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import { PROFILE } from "@/data/portfolio";
+
+const geistSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: `${PROFILE.name} — ${PROFILE.role}`,
+  description: PROFILE.overview,
+};
+
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  themeColor: "#0C0C0E",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}
