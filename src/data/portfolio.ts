@@ -68,7 +68,7 @@ export interface CapabilityItem {
 export const PROFILE = {
   name: "Poorna Rajapaksha",
   wordmark: "Poorna",
-  role: "AI & Backend Engineer",
+  role: "Applied AI & Software Engineer",
   location: "Colombo, Sri Lanka",
   status: "Instructor @ NIBM · BSc Applied AI (Coventry)",
   email: "poornarajapaksha339@gmail.com",
@@ -77,9 +77,9 @@ export const PROFILE = {
   phoneDisplay: "+94 71 553 6337",
   whatsappUrl: "https://wa.me/94715536337",
   heroHeadlineLine1: "I'm Poorna Rajapaksha,",
-  heroHeadlineLine2: "AI & Backend Engineer.",
+  heroHeadlineLine2: "Applied AI & Software Engineer.",
   heroSubtitle:
-    "I build grounded RAG platforms, algorithmic APIs, and low-level systems—focused on measurable reliability.",
+    "I build reliable AI-powered applications, backend systems, and algorithmic solutions, with an emphasis on measurable performance and practical engineering.",
   aboutSummary:
     "Undergraduate in Applied AI at Coventry University and Instructor at NIBM. I focus on systems that are fast, testable, and resource-efficient—whether that means fitting PyTorch embeddings under 60 MB RAM or writing C++ and ESP32 firmware.",
 } as const;
