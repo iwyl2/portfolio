@@ -139,7 +139,7 @@ export function HeroSection() {
         <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
           <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
             <span className="font-mono-tabular text-[11px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
-              System Architecture · Interactive
+              System Architecture · Select Layer
             </span>
             <span className="font-mono-tabular text-[11px] text-[var(--accent-primary)]">
               Colombo, LK

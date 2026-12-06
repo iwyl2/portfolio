@@ -20,7 +20,7 @@ export function ContactFooter() {
     <footer
       id="contact"
       tabIndex={-1}
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] pt-16 pb-10 outline-none"
+      className="scroll-mt-20 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] pt-14 pb-10 outline-none"
     >
       <div className="mx-auto max-w-[1120px] px-5 lg:px-8">
         {/* Oversized Statement Email (Reference 2 pattern) */}
@@ -45,6 +45,12 @@ export function ContactFooter() {
                 {copied ? "Copied ✓" : "Copy"}
               </span>
             </button>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="font-mono-tabular rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-xs text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+            >
+              Open Mail ↗
+            </a>
           </div>
         </div>
 

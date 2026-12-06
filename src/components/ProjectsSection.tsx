@@ -49,7 +49,7 @@ export function ProjectsSection() {
       id="projects"
       tabIndex={-1}
       aria-labelledby="projects-heading"
-      className="mx-auto max-w-[1120px] px-5 py-16 outline-none lg:px-8 lg:py-20"
+      className="mx-auto max-w-[1120px] scroll-mt-20 border-t border-[var(--border-subtle)] px-5 py-14 outline-none lg:px-8 lg:py-16"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -185,7 +185,7 @@ export function ProjectsSection() {
       {filteredSelected.length > 0 && (
         <div className="mt-8">
           <p className="font-mono-tabular mb-3 text-[11px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
-            More Engineering Works
+            {filteredFlagships.length > 0 ? "More Engineering Works" : "Engineering Works"}
           </p>
           <div className="divide-y divide-[var(--border-subtle)] rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             {filteredSelected.map((project) => {

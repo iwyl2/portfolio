@@ -20,7 +20,7 @@ export function JourneySection() {
     <section
       id="journey"
       tabIndex={-1}
-      className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/40 py-16 outline-none lg:py-20"
+      className="scroll-mt-20 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/40 py-14 outline-none lg:py-16"
     >
       <div className="mx-auto max-w-[1120px] px-5 lg:px-8">
         <div className="text-center">
@@ -74,9 +74,11 @@ export function JourneySection() {
               return (
                 <button
                   key={tab.id}
+                  id={`journey-tab-${tab.id}`}
                   role="tab"
                   type="button"
                   aria-selected={selected}
+                  aria-controls="journey-tabpanel"
                   onClick={() => setActiveTab(tab.id)}
                   className={`font-mono-tabular cursor-pointer rounded-[6px] border px-3.5 py-1.5 text-xs transition-colors duration-150 ${
                     selected
@@ -90,7 +92,12 @@ export function JourneySection() {
             })}
           </div>
 
-          <div className="mt-5">
+          <div
+            id="journey-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`journey-tab-${activeTab}`}
+            className="mt-5"
+          >
             {activeTab === "experience" && (
               <div className="space-y-4">
                 {EXPERIENCE.map((exp) => (

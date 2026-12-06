@@ -10,16 +10,15 @@ import { TopNav } from "@/components/TopNav";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="min-h-screen text-[var(--text-primary)]">
       <TopNav />
       <main>
         <HeroSection />
         <SpecTicker />
         <AboutMetricsSection />
-        <JourneySection />
-        <CapabilitiesSection />
-        <SpecTicker />
         <ProjectsSection />
+        <CapabilitiesSection />
+        <JourneySection />
         <StackGridSection />
       </main>
       <ContactFooter />

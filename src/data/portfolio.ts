@@ -79,18 +79,18 @@ export const PROFILE = {
   heroHeadlineLine1: "I'm Poorna Rajapaksha,",
   heroHeadlineLine2: "AI & Backend Engineer.",
   heroSubtitle:
-    "I design grounded RAG systems, algorithmic APIs, and low-level tools—from < 60 MB PyTorch embeddings to ESP32 firmware.",
-  overview:
-    "Computing undergraduate specializing in Applied AI at Coventry University and Instructor at NIBM. I build retrieval-augmented generation platforms, RESTful services, algorithmic dispatch backends, and hardware-coupled software—focused on measurable reliability, low memory footprints, and clean architecture.",
+    "I build grounded RAG platforms, algorithmic APIs, and low-level systems—focused on measurable reliability.",
+  aboutSummary:
+    "Undergraduate in Applied AI at Coventry University and Instructor at NIBM. I focus on systems that are fast, testable, and resource-efficient—whether that means fitting PyTorch embeddings under 60 MB RAM or writing C++ and ESP32 firmware.",
 } as const;
 
 export const TICKER_ITEMS: string[] = [
   "Recall@5 = 1.00 · MRR = 0.83",
-  "< 60 MB RAM Embedding Layer",
+  "< 60 MB RAM Embeddings",
   "67 Automated Tests",
   "NIBM Instructor (Sri Lanka)",
   "FastAPI · Spring Boot · ChromaDB",
-  "Dijkstra Shortest Path · Priority Queues",
+  "Dijkstra + Priority Queues",
   "ESP32 · C++17 · Typer & Rich",
 ];
 
@@ -99,71 +99,47 @@ export const PROOF_STATS: ProofStat[] = [
     value: "1.00",
     unit: "Recall@5",
     label: "RAG Retrieval Accuracy",
-    detail: "0.83 MRR across 67 automated tests with deterministic anti-hallucination fallback.",
+    detail: "0.83 MRR with deterministic anti-hallucination fallbacks.",
     accent: true,
   },
   {
     value: "<60",
     unit: "MB RAM",
-    label: "Pluggable Embedding Layer",
-    detail: "Engineered for serverless container deployment supporting local PyTorch & cloud APIs.",
+    label: "Embedding Footprint",
+    detail: "Pluggable PyTorch & cloud layer sized for serverless containers.",
   },
   {
     value: "07+",
-    unit: "Systems",
-    label: "Full-Spectrum Projects",
-    detail: "Spanning multi-tenant AI, emergency dispatch, CLI tools, C# desktop, C++17 & ESP32.",
+    unit: "Projects",
+    label: "Full-Spectrum Systems",
+    detail: "From multi-tenant AI & REST APIs to C++17 and ESP32 firmware.",
   },
 ];
 
 export const CAPABILITIES: CapabilityItem[] = [
   {
     index: "01",
-    title: "Applied AI & RAG Platforms",
-    description:
-      "Production-minded retrieval pipelines with semantic chunking, strict source-page citation, and deterministic fallbacks.",
-    checks: [
-      "Semantic chunking (80th-percentile drop)",
-      "Multi-tenant ChromaDB workspaces",
-      "Recall@k & MRR evaluation suites",
-      "Low-memory PyTorch embedding layers",
-    ],
+    title: "Applied AI & RAG",
+    description: "Semantic chunking, strict citations, and automated retrieval evals.",
+    checks: ["80th-%ile semantic chunking", "Multi-tenant ChromaDB", "Recall@k & MRR testing"],
   },
   {
     index: "02",
-    title: "Backend & Algorithmic APIs",
-    description:
-      "RESTful services backed by graph algorithms, priority queues, relational schemas, and role-based JWT security.",
-    checks: [
-      "FastAPI & Spring Boot services",
-      "Dijkstra routing & heap queues",
-      "PostgreSQL, SQLite & PL/SQL",
-      "JWT auth, bcrypt & Docker",
-    ],
+    title: "Backend & Algorithms",
+    description: "REST services backed by graph routing, priority queues, and SQL.",
+    checks: ["FastAPI & Spring Boot", "Dijkstra & heap queues", "PostgreSQL, JWT & Docker"],
   },
   {
     index: "03",
-    title: "Systems, CLI & Desktop Tools",
-    description:
-      "Fast developer utilities, desktop applications, and native C++ software built without unnecessary runtime bloat.",
-    checks: [
-      "Python CLI tools (Typer & Rich)",
-      "Windows desktop (C# WinForms + WebView2)",
-      "C++17 & raylib multi-scene apps",
-      "Automated Selenium pipelines",
-    ],
+    title: "CLI & Desktop Tools",
+    description: "Lightweight developer utilities and native desktop software.",
+    checks: ["Python CLI (Typer & Rich)", "C# WinForms + WebView2", "C++17 & raylib"],
   },
   {
     index: "04",
-    title: "Embedded & Hardware Control",
-    description:
-      "Microcontroller firmware, sensor-driven state machines, PWM motor control, and custom 3D-modelled enclosures.",
-    checks: [
-      "ESP32 & Embedded C (Arduino)",
-      "L298N motor driver & PWM control",
-      "Colour-sensor sorting state machines",
-      "Circuit wiring & 3D mechanical design",
-    ],
+    title: "Embedded & Hardware",
+    description: "Sensor-driven state machines, PWM motor control, and 3D frames.",
+    checks: ["ESP32 & Embedded C", "L298N & PWM control", "Circuit wiring & 3D design"],
   },
 ];
 
@@ -184,12 +160,12 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     repoLabel: "iwyl2/document-intelligence",
     categories: ["ai-backend"],
     summary:
-      "Retrieval-augmented generation platform answering questions over PDFs with source-file and page citations and deterministic fallbacks to prevent hallucination.",
+      "PDF question-answering platform citing exact source files and pages, with deterministic fallbacks to prevent hallucination.",
     metrics: [
       { label: "RETRIEVAL", value: "Recall@5 = 1.00 · MRR = 0.83" },
       { label: "FOOTPRINT", value: "< 60 MB RAM (Embeddings)" },
       { label: "QUALITY", value: "67 Automated Tests" },
-      { label: "STACK", value: "Python · FastAPI · ChromaDB · PyTorch · Next.js · Docker" },
+      { label: "STACK", value: "Python · FastAPI · ChromaDB · PyTorch · Next.js" },
     ],
     architectureNotes: [
       "Implemented semantic chunking placing boundaries where cosine similarity between adjacent sentences drops past the 80th percentile, replacing fixed character-count splitting.",
@@ -207,11 +183,11 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     repoLabel: "iwyl2/SuwaRoute",
     categories: ["ai-backend"],
     summary:
-      "Emergency routing and dispatch platform combining weighted road-graph shortest-path computation and priority-queue triage behind a REST API and React dashboard.",
+      "Emergency routing and dispatch platform pairing weighted road-graph shortest-path computation with priority-queue triage.",
     metrics: [
-      { label: "ALGORITHMS", value: "Dijkstra Shortest Path · Heap Priority Queue" },
+      { label: "ALGORITHMS", value: "Dijkstra · Heap Priority Queue" },
       { label: "ARCHITECTURE", value: "FastAPI + Spring Boot + React" },
-      { label: "COLLABORATION", value: "4-Person Team (PDSA)" },
+      { label: "TEAM", value: "4-Person PDSA Project" },
       { label: "STACK", value: "React · FastAPI · Spring Boot · REST" },
     ],
     architectureNotes: [

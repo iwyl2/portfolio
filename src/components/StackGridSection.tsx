@@ -5,7 +5,7 @@ export function StackGridSection() {
     <section
       id="stack"
       tabIndex={-1}
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/40 py-16 outline-none lg:py-20"
+      className="scroll-mt-20 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/40 py-14 outline-none lg:py-16"
     >
       <div className="mx-auto max-w-[1120px] px-5 lg:px-8">
         <div className="text-center">

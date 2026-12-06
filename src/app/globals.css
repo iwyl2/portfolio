@@ -3,21 +3,22 @@
 :root {
   color-scheme: dark;
 
-  --bg-canvas: #0C0C0E;
-  --bg-surface: #131316;
-  --bg-surface-hover: #19191D;
-  --border-subtle: #222228;
-  --border-strong: #34343D;
-  --text-primary: #EDEDEC;
-  --text-secondary: #94949B;
-  --text-muted: #5E5E66;
-  --accent-primary: #D49A6A;
-  --accent-primary-hover: #E2AB7D;
-  --accent-ink: #0C0C0E;
-  --accent-subtle: rgba(212, 154, 106, 0.12);
+  /* Lifted Graphite & Brass Palette — higher surface separation & legibility */
+  --bg-canvas: #111215;
+  --bg-surface: #181A1F;
+  --bg-surface-hover: #20232A;
+  --border-subtle: #282B33;
+  --border-strong: #3A3E4A;
+  --text-primary: #F2F2F0;
+  --text-secondary: #B0B3BC;
+  --text-muted: #7B7F8B;
+  --accent-primary: #DDA16F;
+  --accent-primary-hover: #E8B488;
+  --accent-ink: #111215;
+  --accent-subtle: rgba(221, 161, 111, 0.13);
   --status-live: #6EE7B7;
 
-  scrollbar-color: #34343D #0C0C0E;
+  scrollbar-color: #3A3E4A #111215;
 }
 
 @supports not (scrollbar-color: auto) {
@@ -47,6 +48,12 @@ html {
 
 body {
   background-color: var(--bg-canvas);
+  background-image: radial-gradient(
+    ellipse 80% 50% at 50% -10%,
+    rgba(221, 161, 111, 0.06),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
   color: var(--text-primary);
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 15px;

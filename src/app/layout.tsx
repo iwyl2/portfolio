@@ -17,12 +17,12 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: `${PROFILE.name} — ${PROFILE.role}`,
-  description: PROFILE.overview,
+  description: PROFILE.aboutSummary,
 };
 
 export const viewport: Viewport = {
   colorScheme: "dark",
-  themeColor: "#0C0C0E",
+  themeColor: "#111215",
 };
 
 export default function RootLayout({
