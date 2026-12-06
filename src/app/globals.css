@@ -12,7 +12,9 @@
   --text-secondary: #94949B;
   --text-muted: #5E5E66;
   --accent-primary: #D49A6A;
-  --accent-subtle: rgba(212, 154, 106, 0.10);
+  --accent-primary-hover: #E2AB7D;
+  --accent-ink: #0C0C0E;
+  --accent-subtle: rgba(212, 154, 106, 0.12);
   --status-live: #6EE7B7;
 
   scrollbar-color: #34343D #0C0C0E;
@@ -63,33 +65,29 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Focus rings */
 :focus-visible {
   outline: 1px solid var(--accent-primary);
   outline-offset: 2px;
 }
 
-/* Scrollspy native + fallback */
-.rail-nav {
-  scroll-target-group: auto;
+/* Marquee Ticker */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
-.rail-nav a {
-  color: var(--text-muted);
-  transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 36s linear infinite;
 }
 
-.rail-nav a:hover {
-  color: var(--text-primary);
-}
-
-.rail-nav a.target-current {
-  color: var(--text-primary);
-}
-
-.rail-nav a.target-current .nav-marker {
-  background-color: var(--accent-primary);
-  opacity: 1;
+.ticker-wrapper:hover .ticker-track {
+  animation-play-state: paused;
 }
 
 /* Native details/summary accordion with progressive enhancement */
@@ -128,6 +126,9 @@ details.spec-details:not([open])::details-content {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
   *,
   *::before,
   *::after {

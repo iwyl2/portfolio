@@ -34,10 +34,12 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   location: string;
+  highlights: string[];
 }
 
 export interface StackGroup {
   domain: string;
+  subtitle: string;
   items: string[];
 }
 
@@ -45,11 +47,28 @@ export interface EducationItem {
   period: string;
   qualification: string;
   institution: string;
+  badge?: string;
+}
+
+export interface ProofStat {
+  value: string;
+  unit?: string;
+  label: string;
+  detail: string;
+  accent?: boolean;
+}
+
+export interface CapabilityItem {
+  index: string;
+  title: string;
+  description: string;
+  checks: string[];
 }
 
 export const PROFILE = {
   name: "Poorna Rajapaksha",
-  role: "Software Engineer — AI & Backend",
+  wordmark: "Poorna",
+  role: "AI & Backend Engineer",
   location: "Colombo, Sri Lanka",
   status: "Instructor @ NIBM · BSc Applied AI (Coventry)",
   email: "poornarajapaksha339@gmail.com",
@@ -57,18 +76,96 @@ export const PROFILE = {
   githubHandle: "iwyl2",
   phoneDisplay: "+94 71 553 6337",
   whatsappUrl: "https://wa.me/94715536337",
-  headline: "Building grounded AI systems, backend APIs, and low-level tools.",
+  heroHeadlineLine1: "I'm Poorna Rajapaksha,",
+  heroHeadlineLine2: "AI & Backend Engineer.",
+  heroSubtitle:
+    "I design grounded RAG systems, algorithmic APIs, and low-level tools—from < 60 MB PyTorch embeddings to ESP32 firmware.",
   overview:
     "Computing undergraduate specializing in Applied AI at Coventry University and Instructor at NIBM. I build retrieval-augmented generation platforms, RESTful services, algorithmic dispatch backends, and hardware-coupled software—focused on measurable reliability, low memory footprints, and clean architecture.",
 } as const;
 
-export const NAV_SECTIONS = [
-  { id: "overview", index: "01", label: "Overview" },
-  { id: "projects", index: "02", label: "Projects" },
-  { id: "experience", index: "03", label: "Experience" },
-  { id: "stack", index: "04", label: "Stack" },
-  { id: "credentials", index: "05", label: "Credentials" },
-] as const;
+export const TICKER_ITEMS: string[] = [
+  "Recall@5 = 1.00 · MRR = 0.83",
+  "< 60 MB RAM Embedding Layer",
+  "67 Automated Tests",
+  "NIBM Instructor (Sri Lanka)",
+  "FastAPI · Spring Boot · ChromaDB",
+  "Dijkstra Shortest Path · Priority Queues",
+  "ESP32 · C++17 · Typer & Rich",
+];
+
+export const PROOF_STATS: ProofStat[] = [
+  {
+    value: "1.00",
+    unit: "Recall@5",
+    label: "RAG Retrieval Accuracy",
+    detail: "0.83 MRR across 67 automated tests with deterministic anti-hallucination fallback.",
+    accent: true,
+  },
+  {
+    value: "<60",
+    unit: "MB RAM",
+    label: "Pluggable Embedding Layer",
+    detail: "Engineered for serverless container deployment supporting local PyTorch & cloud APIs.",
+  },
+  {
+    value: "07+",
+    unit: "Systems",
+    label: "Full-Spectrum Projects",
+    detail: "Spanning multi-tenant AI, emergency dispatch, CLI tools, C# desktop, C++17 & ESP32.",
+  },
+];
+
+export const CAPABILITIES: CapabilityItem[] = [
+  {
+    index: "01",
+    title: "Applied AI & RAG Platforms",
+    description:
+      "Production-minded retrieval pipelines with semantic chunking, strict source-page citation, and deterministic fallbacks.",
+    checks: [
+      "Semantic chunking (80th-percentile drop)",
+      "Multi-tenant ChromaDB workspaces",
+      "Recall@k & MRR evaluation suites",
+      "Low-memory PyTorch embedding layers",
+    ],
+  },
+  {
+    index: "02",
+    title: "Backend & Algorithmic APIs",
+    description:
+      "RESTful services backed by graph algorithms, priority queues, relational schemas, and role-based JWT security.",
+    checks: [
+      "FastAPI & Spring Boot services",
+      "Dijkstra routing & heap queues",
+      "PostgreSQL, SQLite & PL/SQL",
+      "JWT auth, bcrypt & Docker",
+    ],
+  },
+  {
+    index: "03",
+    title: "Systems, CLI & Desktop Tools",
+    description:
+      "Fast developer utilities, desktop applications, and native C++ software built without unnecessary runtime bloat.",
+    checks: [
+      "Python CLI tools (Typer & Rich)",
+      "Windows desktop (C# WinForms + WebView2)",
+      "C++17 & raylib multi-scene apps",
+      "Automated Selenium pipelines",
+    ],
+  },
+  {
+    index: "04",
+    title: "Embedded & Hardware Control",
+    description:
+      "Microcontroller firmware, sensor-driven state machines, PWM motor control, and custom 3D-modelled enclosures.",
+    checks: [
+      "ESP32 & Embedded C (Arduino)",
+      "L298N motor driver & PWM control",
+      "Colour-sensor sorting state machines",
+      "Circuit wiring & 3D mechanical design",
+    ],
+  },
+];
 
 export const PROJECT_FILTERS: { id: ProjectCategory; label: string; count: number }[] = [
   { id: "all", label: "All", count: 7 },
@@ -198,37 +295,40 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: "Instructor",
     organization: "National Institute of Business Management (NIBM)",
     location: "Sri Lanka",
+    highlights: [
+      "Teaching and mentoring computing undergraduates in software engineering, programming fundamentals, and applied problem solving.",
+    ],
   },
 ];
 
 export const STACK_MATRIX: StackGroup[] = [
   {
     domain: "Languages",
+    subtitle: "Systems, Backend & Scripting",
     items: ["Python", "Java", "C++17", "C#", "Embedded C (Arduino)", "SQL", "PL/SQL"],
   },
   {
     domain: "AI & Backend",
+    subtitle: "Retrieval, APIs & Automation",
     items: ["FastAPI", "Spring Boot", "RAG", "ChromaDB", "PyTorch", "Selenium", "REST APIs"],
   },
   {
     domain: "Frontend & Desktop",
+    subtitle: "Web Interfaces & Native Apps",
     items: ["React", "Next.js", "WinForms", "WebView2", "HTML/CSS"],
   },
   {
-    domain: "Databases & DevOps",
-    items: ["PostgreSQL", "SQLite", "Docker", "Git", "GitHub", "CMake", "Typer", "Rich"],
-  },
-  {
-    domain: "Embedded & CS Core",
+    domain: "Databases, DevOps & Hardware",
+    subtitle: "Storage, Tooling & Embedded",
     items: [
-      "ESP32",
-      "L298N Motor Driver",
-      "PWM Control",
-      "3D Design",
-      "Dijkstra's Algorithm",
-      "Priority Queues",
-      "JWT Auth",
-      "Automated Testing",
+      "PostgreSQL",
+      "SQLite",
+      "Docker",
+      "Git & GitHub",
+      "CMake",
+      "Typer & Rich",
+      "ESP32 & PWM",
+      "L298N & 3D Design",
     ],
   },
 ];
@@ -238,16 +338,19 @@ export const EDUCATION: EducationItem[] = [
     period: "Reading",
     qualification: "BSc Computing with Applied AI",
     institution: "Coventry University",
+    badge: "Current Degree",
   },
   {
     period: "2025 – Present",
     qualification: "Higher National Diploma in Software Engineering",
     institution: "National Institute of Business Management (NIBM)",
+    badge: "Current HND",
   },
   {
     period: "2024 – 2025",
     qualification: "Diploma in Software Engineering",
     institution: "National Institute of Business Management (NIBM)",
+    badge: "Completed",
   },
   {
     period: "2022 – 2024",
@@ -261,9 +364,13 @@ export const EDUCATION: EducationItem[] = [
   },
 ];
 
-export const CERTIFICATIONS: string[] = [
-  "Oracle Database Design",
-  "Oracle Database Programming with PL/SQL",
-  "Oracle Artificial Intelligence with Machine Learning in Java",
-  "CCNA (Reading)",
+export const CERTIFICATIONS: { title: string; issuer: string; status: string }[] = [
+  { title: "Oracle Database Design", issuer: "Oracle", status: "Certified" },
+  { title: "Oracle Database Programming with PL/SQL", issuer: "Oracle", status: "Certified" },
+  {
+    title: "Oracle Artificial Intelligence with Machine Learning in Java",
+    issuer: "Oracle",
+    status: "Certified",
+  },
+  { title: "Cisco Certified Network Associate (CCNA)", issuer: "Cisco", status: "Reading" },
 ];
