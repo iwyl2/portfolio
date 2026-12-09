@@ -65,7 +65,8 @@ float orb(float d, float r) {
 
 void main() {
   vec2 frag = gl_FragCoord.xy;
-  vec2 screen = (2.0 * frag - uView) / uView.x;
+  float viewRef = max(uView.x, uView.y);
+  vec2 screen = (2.0 * frag - uView) / viewRef;
   vec2 p = screen;
   mat2 warp = mat2(1.0);
   if (uLens.z > 0.0) {
@@ -95,7 +96,7 @@ void main() {
     (hit.y * stepX.z - hit.z * stepX.y) / ring,
     stepY.x,
     (hit.y * stepY.z - hit.z * stepY.y) / ring
-  ) * warp * (2.0 / uView.x);
+  ) * warp * (2.0 / viewRef);
 
   vec2 gradX = vec2(jacobian[0][0], jacobian[1][0]);
   vec2 gradTheta = vec2(jacobian[0][1], jacobian[1][1]);
@@ -580,8 +581,9 @@ export default function Lightfall({
       palette.fill(0);
       for (let i = 0; i < MAX_COLORS; i++) palette.set(list[Math.min(i, list.length - 1)], i * 3);
 
-      const toScreenX = (value: number) => (2 * value - width) / width;
-      const toScreenY = (value: number) => (2 * value - height) / width;
+      const viewRef = Math.max(width, height);
+      const toScreenX = (value: number) => (2 * value - width) / viewRef;
+      const toScreenY = (value: number) => (2 * value - height) / viewRef;
 
       const r = pass(scene, streakProgram);
       gl.uniform2f(r.uView, width, height);
