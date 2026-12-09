@@ -16,9 +16,9 @@ export default function Home() {
         <HeroSection />
         <SpecTicker />
         <AboutMetricsSection />
+        <JourneySection />
         <ProjectsSection />
         <CapabilitiesSection />
-        <JourneySection />
         <StackGridSection />
       </main>
       <ContactFooter />

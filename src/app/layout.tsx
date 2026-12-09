@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PROFILE } from "@/data/portfolio";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -36,6 +37,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
+        <SmoothScroll />
         {children}
       </body>
     </html>

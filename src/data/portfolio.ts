@@ -81,7 +81,7 @@ export const PROFILE = {
   heroSubtitle:
     "I build reliable AI-powered applications, backend systems, and algorithmic solutions, with an emphasis on measurable performance and practical engineering.",
   aboutSummary:
-    "Undergraduate in Applied AI at Coventry University and Instructor at NIBM. I focus on systems that are fast, testable, and resource-efficient—whether that means fitting PyTorch embeddings under 60 MB RAM or writing C++ and ESP32 firmware.",
+    "I'm a computing undergraduate in Colombo who enjoys understanding how things work from the inside out—whether that's teaching programming at NIBM, building AI tools that stay grounded in facts, or wiring up an ESP32 on my desk. Outside of code, I value clear thinking, clean tooling, and solving practical problems.",
 } as const;
 
 export const TICKER_ITEMS: string[] = [
@@ -94,25 +94,21 @@ export const TICKER_ITEMS: string[] = [
   "ESP32 · C++17 · Typer & Rich",
 ];
 
-export const PROOF_STATS: ProofStat[] = [
+export const ABOUT_HIGHLIGHTS: { label: string; value: string; detail: string }[] = [
   {
-    value: "1.00",
-    unit: "Recall@5",
-    label: "RAG Retrieval Accuracy",
-    detail: "0.83 MRR with deterministic anti-hallucination fallbacks.",
-    accent: true,
+    label: "BASED IN",
+    value: "Colombo, Sri Lanka",
+    detail: "Teaching at NIBM while reading for my BSc in Applied AI.",
   },
   {
-    value: "<60",
-    unit: "MB RAM",
-    label: "Embedding Footprint",
-    detail: "Pluggable PyTorch & cloud layer sized for serverless containers.",
+    label: "APPROACH",
+    value: "First-Principles Builder",
+    detail: "I enjoy bridging low-level hardware, backend APIs, and applied AI.",
   },
   {
-    value: "07+",
-    unit: "Projects",
-    label: "Full-Spectrum Systems",
-    detail: "From multi-tenant AI & REST APIs to C++17 and ESP32 firmware.",
+    label: "OUTSIDE WORK",
+    value: "Teaching & Tooling",
+    detail: "Mentoring students, refining CLI workflows, and tinkering with 3D design.",
   },
 ];
 

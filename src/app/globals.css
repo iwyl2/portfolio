@@ -37,13 +37,6 @@
 html {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 body {

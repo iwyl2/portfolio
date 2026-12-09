@@ -1,45 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Lightfall from "@/components/Lightfall";
 import { PROFILE } from "@/data/portfolio";
 
-const TOPOLOGY_NODES = [
-  {
-    id: "ingest",
-    step: "01",
-    title: "Input & Telemetry",
-    tags: ["PDF Streams", "Road Graphs", "ESP32 Sensors"],
-    spec: "Multi-tenant PDF ingestion · Weighted road graph · Colour & PWM sensor input",
-  },
-  {
-    id: "core",
-    step: "02",
-    title: "Semantic & Algorithmic Core",
-    tags: ["PyTorch (<60 MB)", "80th-%ile Chunking", "Dijkstra + Heap"],
-    spec: "Recall@5 = 1.00 · MRR = 0.83 · Deterministic fallback · Priority queue triage",
-  },
-  {
-    id: "runtime",
-    step: "03",
-    title: "API & Storage Layer",
-    tags: ["FastAPI", "Spring Boot", "ChromaDB", "PostgreSQL"],
-    spec: "JWT + bcrypt auth · Per-session vector collections · 67 automated tests",
-  },
-  {
-    id: "surface",
-    step: "04",
-    title: "Client & Hardware Targets",
-    tags: ["Next.js / React", "Typer CLI", "C# WebView2", "C++17 / L298N"],
-    spec: "Dispatch dashboard · Rich terminal UI · Live Markdown preview · Servo control",
-  },
-] as const;
-
 export function HeroSection() {
-  const [selectedNodeId, setSelectedNodeId] = useState<string>(TOPOLOGY_NODES[1].id);
   const [copied, setCopied] = useState(false);
-
-  const activeNode =
-    TOPOLOGY_NODES.find((n) => n.id === selectedNodeId) ?? TOPOLOGY_NODES[0];
 
   const handleCopyEmail = async () => {
     try {
@@ -52,10 +18,33 @@ export function HeroSection() {
   };
 
   return (
-    <section className="mx-auto max-w-[1120px] px-5 pt-12 pb-16 lg:px-8 lg:pt-20 lg:pb-24">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-        {/* Left Column: Reference 1 inspired hierarchy */}
-        <div>
+    <section className="relative flex min-h-[calc(100dvh-4rem)] items-center overflow-hidden">
+      {/* Interactive Lightfall WebGL Background */}
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <Lightfall
+          colors={["#DDA16F", "#F2F2F0"]}
+          backgroundColor="#DDA16F"
+          speed={0.28}
+          streakCount={3}
+          streakWidth={0.85}
+          twinkle={0.25}
+          backgroundGlow={0.08}
+          headGlow={0.4}
+          bloom={0.25}
+          opacity={0.55}
+          fade={0.35}
+          mouseInteraction
+          holdToWarp
+          intro
+        />
+        {/* Left-weighted dark scrim for crisp text contrast + bottom fade */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg-canvas)]/85 via-[var(--bg-canvas)]/55 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[var(--bg-canvas)] to-transparent" />
+      </div>
+
+      {/* Foreground Content */}
+      <div className="relative z-10 mx-auto w-full max-w-[1120px] px-5 py-16 lg:px-8 lg:py-20">
+        <div className="max-w-[680px]">
           <div className="flex items-center gap-3">
             <span
               className="inline-block h-[2px] w-10 bg-[var(--accent-primary)]"
@@ -70,7 +59,7 @@ export function HeroSection() {
             </span>
           </div>
 
-          <h1 className="mt-6 text-[34px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--text-primary)] sm:text-[44px]">
+          <h1 className="mt-6 text-[36px] font-semibold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)] sm:text-[50px]">
             {PROFILE.heroHeadlineLine1}
             <br />
             <span className="text-[var(--text-secondary)]">
@@ -78,7 +67,7 @@ export function HeroSection() {
             </span>
           </h1>
 
-          <p className="mt-5 max-w-[520px] text-[15.5px] leading-[1.7] text-[var(--text-secondary)]">
+          <p className="mt-5 max-w-[560px] text-[16px] leading-[1.7] text-[var(--text-secondary)]">
             {PROFILE.heroSubtitle}
           </p>
 
@@ -93,7 +82,7 @@ export function HeroSection() {
               href="/cv_poorna.pdf"
               target="_blank"
               rel="noreferrer"
-              className="font-mono-tabular rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs text-[var(--text-primary)] transition-colors duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+              className="font-mono-tabular rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 px-4 py-2.5 text-xs text-[var(--text-primary)] transition-colors duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
             >
               Download CV (PDF) ↗
             </a>
@@ -102,7 +91,7 @@ export function HeroSection() {
           {/* Bottom Connect Strip */}
           <div className="mt-12 border-t border-[var(--border-subtle)] pt-5">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-              <span className="text-[var(--text-muted)]">Let&apos;s connect!</span>
+              <span className="text-[var(--text-secondary)]">Let&apos;s connect!</span>
               <span className="h-px w-6 bg-[var(--border-strong)]" aria-hidden="true" />
               <a
                 href={PROFILE.githubUrl}
@@ -131,90 +120,6 @@ export function HeroSection() {
               >
                 WhatsApp ↗
               </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Column: Bespoke Interactive System Topology */}
-        <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-            <span className="font-mono-tabular text-[11px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
-              System Architecture · Select Layer
-            </span>
-            <span className="font-mono-tabular text-[11px] text-[var(--accent-primary)]">
-              Colombo, LK
-            </span>
-          </div>
-
-          <div className="mt-4 space-y-2.5">
-            {TOPOLOGY_NODES.map((node, index) => {
-              const isSelected = node.id === selectedNodeId;
-              return (
-                <div key={node.id} className="relative">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedNodeId(node.id)}
-                    aria-pressed={isSelected}
-                    className={`w-full cursor-pointer rounded-[6px] border px-3.5 py-3 text-left transition-colors duration-150 ${
-                      isSelected
-                        ? "border-[var(--accent-primary)]/60 bg-[var(--accent-subtle)]"
-                        : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)]"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          className={`font-mono-tabular text-[11px] ${
-                            isSelected
-                              ? "text-[var(--accent-primary)]"
-                              : "text-[var(--text-muted)]"
-                          }`}
-                        >
-                          {node.step}
-                        </span>
-                        <span className="text-sm font-medium text-[var(--text-primary)]">
-                          {node.title}
-                        </span>
-                      </div>
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          isSelected
-                            ? "bg-[var(--accent-primary)]"
-                            : "bg-[var(--border-strong)]"
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div className="mt-2 flex flex-wrap gap-1.5 pl-6">
-                      {node.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="font-mono-tabular rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </button>
-
-                  {index < TOPOLOGY_NODES.length - 1 && (
-                    <div
-                      className="ml-5 h-2.5 w-px bg-[var(--border-strong)]"
-                      aria-hidden="true"
-                    />
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Live Spec Readout */}
-          <div className="mt-4 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5">
-            <div className="font-mono-tabular text-[10px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
-              Layer {activeNode.step} Spec
-            </div>
-            <div className="font-mono-tabular mt-0.5 text-xs text-[var(--accent-primary)]">
-              {activeNode.spec}
             </div>
           </div>
         </div>
