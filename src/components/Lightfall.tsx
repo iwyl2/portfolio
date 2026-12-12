@@ -65,7 +65,7 @@ float orb(float d, float r) {
 
 void main() {
   vec2 frag = gl_FragCoord.xy;
-  float viewRef = max(uView.x, uView.y);
+  float viewRef = max(uView.x, uView.y * 1.65);
   vec2 screen = (2.0 * frag - uView) / viewRef;
   vec2 p = screen;
   mat2 warp = mat2(1.0);
@@ -581,7 +581,7 @@ export default function Lightfall({
       palette.fill(0);
       for (let i = 0; i < MAX_COLORS; i++) palette.set(list[Math.min(i, list.length - 1)], i * 3);
 
-      const viewRef = Math.max(width, height);
+      const viewRef = Math.max(width, height * 1.65);
       const toScreenX = (value: number) => (2 * value - width) / viewRef;
       const toScreenY = (value: number) => (2 * value - height) / viewRef;
 

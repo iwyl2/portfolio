@@ -54,21 +54,23 @@ export function HeroSection() {
         <Lightfall
           colors={["#DDA16F", "#F2F2F0"]}
           backgroundColor="#DDA16F"
-          speed={0.28}
-          streakCount={3}
-          streakWidth={0.85}
-          twinkle={0.25}
-          backgroundGlow={0.08}
-          headGlow={0.4}
-          bloom={0.25}
-          opacity={0.55}
-          fade={0.35}
+          speed={0.35}
+          streakCount={4}
+          streakWidth={1.0}
+          streakLength={1.25}
+          density={0.75}
+          twinkle={0.3}
+          backgroundGlow={0.12}
+          headGlow={0.7}
+          bloom={0.38}
+          opacity={0.85}
+          fade={0.18}
           mouseInteraction
           holdToWarp
           intro
         />
-        {/* Left-weighted dark scrim for crisp text contrast + bottom fade */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg-canvas)]/85 via-[var(--bg-canvas)]/55 to-transparent" />
+        {/* Responsive dark scrim: gentle tint on mobile, left-weighted on desktop */}
+        <div className="absolute inset-0 bg-[var(--bg-canvas)]/30 md:bg-transparent md:bg-gradient-to-r md:from-[var(--bg-canvas)]/75 md:via-[var(--bg-canvas)]/40 md:to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[var(--bg-canvas)] to-transparent" />
       </div>
 
